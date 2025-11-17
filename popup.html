@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>COGNIFY 설정</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      width: 220px;
+      padding: 10px;
+      background-color: #f9f9f9;
+    }
+    h3 {
+      text-align: center;
+      margin-top: 0;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      font-size: 13px;
+      display: block;
+      margin-top: 12px;
+    }
+    select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px; 
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: green;
+    }
+    .tts-label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    #tts-enable {
+      width: auto;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h3>COGNIFY 설정</h3>
+
+  <label for="age-select">1. 이해 수준:</label>
+  <select id="age-select">
+    <option value="10세 미만">10세 미만 (아주 쉽게)</option>
+    <option value="10대" selected>10대 (학생 수준)</option>
+    <option value="20대 이상">20대 이상 (일반)</option>
+    <option value="전문가">전문가 (상세하게)</option>
+  </select>
+
+  <label for="lang-select">2. 설명받을 언어:</label>
+  <select id="lang-select">
+    <option value="Korean" selected>한국어</option>
+    <option value="English">English (영어)</option>
+    <option value="Japanese">Japanese (일본어)</option>
+    <option value="Spanish">Spanish (스페인어)</option>
+    <option value="Chinese">Chinese (중국어)</option>
+  </select>
+
+  <!-- [v5.0] 목소리 옵션 변경 -->
+  <label for="voice-select">3. 음성 목소리 (한국어):</label>
+  <select id="voice-select">
+    <option value="Zephyr" selected>여성 (밝은 톤)</option>
+    <option value="Charon">남성 (차분한 톤)</option>
+  </select>
+
+  <label class="tts-label">
+    <input type="checkbox" id="tts-enable">
+    음성(TTS)으로 듣기
+  </label>
+  
+  <button id="save-button">저장</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
